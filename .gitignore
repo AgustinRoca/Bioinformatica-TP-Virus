@@ -1,3 +1,6 @@
-
 .DS_Store
-blast
+.env/
+__pycache__/
+*.pyc
+# BLAST+ binaries and the Swissprot database are installed locally (see README)
+blast/
