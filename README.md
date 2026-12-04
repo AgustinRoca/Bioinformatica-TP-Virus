@@ -17,7 +17,7 @@ Author: Agustín Roca ([@AgustinRoca](https://github.com/AgustinRoca)).
 | `local_blast.sh` | Runs `blastp` against a local Swissprot database, writing `sequences/results/blast.out` |
 | `remote_blast.py` | Runs BLAST on the NCBI servers through Biopython, writing `sequences/results/blast_remote.out` |
 | `print_blast.py` | Summarizes the first 20 hits per protein of `sequences/results/blast.out` (bitscore > 40) into `sequences/results/results.csv` |
-| `multialignment.py` | Pairwise alignment script, fully commented out (not used in the final analysis) |
+| `multialignment.py` | Pairwise alignment script, currently fully commented out |
 | `sequences/results/` | Outputs (git-ignored) |
 
 ## Requirements
