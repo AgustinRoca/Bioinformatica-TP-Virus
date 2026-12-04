@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Check shell scripts
+        run: for f in *.sh; do bash -n "$f"; done
+      - name: Translate the genome
+        run: python proteins_from_gen.py && test -s sequences/results/protein.fasta
+      - name: Byte-compile the other scripts
+        run: python -m py_compile print_blast.py remote_blast.py multialignment.py
